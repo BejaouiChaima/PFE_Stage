@@ -1,0 +1,381 @@
+<div class="container-fluid">
+  <div class="search-title-container">
+    <h2 class="title">Table des Matériels</h2>
+    <div class="search-box">
+      <input type="search" [(ngModel)]="searchText" class="form-control" placeholder="Rechercher" aria-label="search"/>
+    </div>
+  </div>
+  
+  <div>
+    <button
+      data-bs-toggle="modal"
+      data-bs-target="#AddModal"
+      class="btn btn-primary float-end m-2"
+    >
+       <i class="bi bi-plus-circle"></i>
+    </button>
+    <button data-bs-toggle="modal" data-bs-target="#FileModal" class="btn btn-primary float-end m-2">   
+      <i class="bi bi-file-earmark-arrow-down-fill"></i>
+      </button>
+  </div>
+  <div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th for="categorie">Catégorie</th>
+          <th for="nature">Nature du model</th>
+          <th for="numSerie">Numéro du serie</th>
+          <th for="dateCreate">Date de creation</th>
+          <th for="lot">Numéro du lot</th>
+          <th>Qr Code</th>
+          <th for="action">Actions</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let materiel of materielList | filter: searchText | paginate: { itemsPerPage: 7, currentPage: p }">
+          <td>{{ materiel.categorie }}</td>
+          <td>{{ materiel.nature }}</td>
+          <td>{{ materiel.numSerie }}</td>
+          <td>{{ materiel.createdAt | date : "short" }}</td>
+          <td>{{ materiel.numLot}}</td>
+          <td>
+            <span class="qr" data-bs-toggle="modal"  data-bs-target="#QrModal"  (click)="openQrModal(materiel.numLot)"> <i i class="bi bi-qr-code"></i>
+            </span>
+          </td>
+          <td>
+            <div>
+              <span
+                data-bs-toggle="modal"
+                data-bs-target="#UpdateModal"
+                (click)="editMateriel(materiel)"
+              >
+              <i class="bi bi-pencil-square icon-edit" ></i></span>
+              <span class="icon-delete" data-bs-toggle="modal"
+                data-bs-target="#DeleteModal" (click)="openDeleteModal(materiel)">
+                <i class="bi bi-trash-fill"></i>
+              </span>
+              
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-end">
+      <pagination-controls (pageChange)="p = $event"  previousLabel="Précédent"
+      nextLabel="Suivant"></pagination-controls>
+    </div>
+  </div>
+</div>
+
+<!-- Add Modal -->
+   <div
+      class="modal fade"
+      id="AddModal"
+      tabindex="-1"
+      aria-labelledby="AddModalLabel"
+      aria-hidden="true"
+      data-backdrop="static"
+      data-keyboard="false"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="addModalLabel">
+              Ajouter un matériel
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="materielForm" autocomplete="off">
+              <div class="row">
+                <div class="col-xl-6 mb-3">
+                  <label for="categorie" class="form-label">Catégorie</label>
+                  <select formControlName="categorie"class="form-select" name="categorie" id="categorie">
+                    <option value="Ordinateurs">Ordinateurs</option>
+                    <option value="Alimentation">Alimentation</option>
+                    <option value="Processeur">Processeur</option>
+                    <option value="Clavier">Clavier</option>
+                    <option value="Souris">Souris</option>
+                    <option value="Casque">Casque</option>
+                    <option value="Ecran">Ecran</option>
+                    <option value="Baffle">Baffle</option>
+                    <option value="Câbles">Câbles</option>
+                    <option value="Imprimante">Imprimante</option>
+                    <option value="Switch">Commutateur réseau</option>
+                    <option value="Modems">Modems</option>
+                    <option value="Scanner">Scanner</option>
+                  </select>
+                  <div *ngIf="
+                      materielForm.controls['categorie'].hasError('required') &&
+                      materielForm.controls['categorie'].touched"
+                       class="text-danger"
+                  >
+                  Entrez la catégorie du matériel
+                  </div>
+                </div>
+                <div class="col-xl-6 mb-3">
+                  <label for="nature" class="form-label">Nature du matériel</label>
+                  <select formControlName="nature" class="form-select" name="nature" id="nature">
+                    <option value="APPLE">APPLE</option>
+                    <option value="ASUS">ASUS</option>
+                    <option value="HP">HP</option>
+                    <option value="ACER">ACER</option>
+                    <option value="LENOVO">LENOVO</option>
+                    <option value="DELL">DELL</option>
+                    <option value="MICROSOFT">MICROSOFT</option>
+                    <option value="EPSON">EPSON</option>
+                    <option value="CANON">CANON</option>
+                    <option value="LOGITECH">LOGITECH</option>
+                  </select>
+                  <div *ngIf="
+                      materielForm.controls['nature'].hasError('required') &&
+                      materielForm.controls['nature'].touched"
+                       class="text-danger"
+                  >
+                  Entrez la nature du matériel
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-6 mb-3">
+                  <label for="numSerie" class="form-label"
+                    >Numéro du serie</label
+                  >
+                  <input
+                    class="form-control"
+                    name="numSerie"
+                    formControlName="numSerie"
+                    maxlength="20"
+                  />
+                  <div *ngIf="
+                      materielForm.controls['numSerie'].hasError('required') &&
+                      materielForm.controls['numSerie'].touched"
+                       class="text-danger"
+                  >
+                  Entrez le numéro de la série du matériel
+                  </div>
+                </div>
+                <div class="col-xl-6 mb-3">
+                  <label for="numLot" class="form-label">Lot</label>
+                  <select formControlName="numLot" class="form-select" name="numLot" id="numLot">
+                    <option *ngFor="let lot of lotNumbers" [value]="lot">Lot {{ lot }}</option>
+                  </select>
+                  <div *ngIf="
+                      materielForm.controls['numLot'].hasError('required') &&
+                      materielForm.controls['numLot'].touched"
+                       class="text-danger"
+                  >
+                  Entrez le lot du matériel
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              mat-raised-button 
+              class="btn btn-primary"
+              type="submit" 
+              (click)="submit()"
+              data-bs-dismiss="modal">
+              Ajouter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<!-- Update Modal -->
+<div
+class="modal fade"
+id="UpdateModal"
+tabindex="-1"
+aria-labelledby="UpdateModalModalLabel"
+aria-hidden="true"
+data-backdrop="static"
+data-keyboard="false"
+>
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title fs-5" id="UpdateModalLabel">
+        Modifier un matériel
+      </h2>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="modal"
+        aria-label="Close"
+      ></button>
+    </div>
+    <div class="modal-body">
+      <form autocomplete="off">
+        <div class="row">
+          <div class="col-xl-6 mb-3">
+            <label for="categorie" class="form-label">Catégorie</label>
+            <select 
+            class="form-select"
+            name="categorie"
+            [(ngModel)]="selectedMateriel.categorie"
+            [ngModelOptions]="{ standalone: true }"
+            >
+            <option value="Ordinateurs">Ordinateurs</option>
+                    <option value="Alimentation">Alimentation</option>
+                    <option value="Processeur">Processeur</option>
+                    <option value="Clavier">Clavier</option>
+                    <option value="Souris">Souris</option>
+                    <option value="Casque">Casque</option>
+                    <option value="Ecran">Ecran</option>
+                    <option value="Baffle">Baffle</option>
+                    <option value="Câbles">Câbles</option>
+                    <option value="Imprimante">Imprimante</option>
+                    <option value="Switch">Commutateur réseau</option>
+                    <option value="Modems">Modems</option>
+                    <option value="Scanner">Scanner</option>
+            </select>
+          </div>
+          <div class="col-xl-6 mb-3">
+            <label for="nature" class="form-label">Nature du matériel</label>
+            <select 
+            class="form-select"
+            name="nature"
+            [(ngModel)]="selectedMateriel.nature"
+            [ngModelOptions]="{ standalone: true }"
+            >
+            <option value="APPLE">APPLE</option>
+                    <option value="ASUS">ASUS</option>
+                    <option value="HP">HP</option>
+                    <option value="ACER">ACER</option>
+                    <option value="LENOVO">LENOVO</option>
+                    <option value="DELL">DELL</option>
+                    <option value="MICROSOFT">MICROSOFT</option>
+                    <option value="EPSON">EPSON</option>
+                    <option value="CANON">CANON</option>
+                    <option value="LOGITECH">LOGITECH</option>
+            </select>
+          </div>
+        </div>
+          <div class="row">
+            <div class="col-xl-6 mb-3">
+              <label for="numSerie" class="form-label"
+                >Numéro du serie</label
+              >
+              <input
+                name="numSerie"
+                id="numSerie"
+                class="form-control"
+                [(ngModel)]="selectedMateriel.numSerie"
+                [ngModelOptions]="{ standalone: true }"
+                maxlength="20"
+              />
+            </div>
+              <div class="col-xl-6 mb-3">
+                <label for="numLot" class="form-label">Lot</label>
+                <select 
+                class="form-select"
+                name="numLot"
+                [(ngModel)]="selectedMateriel.numLot"
+                [ngModelOptions]="{ standalone: true }"
+                >
+                <option *ngFor="let lot of lotNumbers" [value]="lot">Lot {{ lot }}</option>
+                </select>
+            </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="updateMateriel()"
+        data-bs-dismiss="modal"
+      >
+        Modifier
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+<!-- FileModal -->
+<div class="modal fade" id="FileModal" tabindex="-1"  aria-labelledby="FileModalTitle" aria-hidden="true" data-backdrop="static"
+data-keyboard="false">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="UpdateModalLabel">
+          Importer Matériel
+        </h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+          <div class="file-upload-container">
+            <h2>Importer fichier CSV</h2>
+            <label class="custom-file-upload">
+              Choisir un fichier
+              <input type="file"  (change)="onFileChange($event)" />
+            </label>
+            <span id="fileName">Aucun fichier choisi</span>  
+              
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" (click)="uploadCSV()" class="btn btn-primary" data-bs-dismiss="modal">Importer</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- QrModal -->
+<div class="modal fade" id="QrModal" tabindex="-1" role="dialog" aria-labelledby="FileModalTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="UpdateModalLabel">
+          Code QR
+        </h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="file-upload-container" #qr>
+          <h3>Lot {{ selectedLot }}</h3>
+          <qrcode *ngIf="selectedLotData" [qrdata]="selectedLotData" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn btn-primary" (click)="downloadqr()">Télécharger</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="DeleteModal" tabindex="-1" aria-labelledby="DeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="DeleteModalLabel">Supprimer ?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="exclamation">
+        <i class="bi bi-exclamation-circle"></i>
+        <p>Veuillez confirmer, cette opération est irréversible.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="deleteMateriel()" data-bs-dismiss="modal">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>

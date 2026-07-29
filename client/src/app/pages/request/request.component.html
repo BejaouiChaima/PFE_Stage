@@ -1,0 +1,79 @@
+<div class="container-fluid">
+  <div class="search-title-container">
+    <h2 class="title">Table des Demandes</h2>
+    <div class="search-box">
+      <input type="search" [(ngModel)]="searchText" class="form-control" placeholder="Rechercher" aria-label="search"/>
+    </div>
+  </div>
+  
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th *ngFor="let column of displayedColumns">{{ column }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of userRequests | filter: searchText | paginate: { itemsPerPage: 7, currentPage: p }">
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.cin }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phoneNumber }}</td>
+          <td> 
+            <div>
+            <span *ngIf="user.role === 'fournisseur'">Founisseur</span>
+            <span *ngIf="user.role === 'deploiement'">Responsable de déploiement</span>
+            <span *ngIf="user.role === 'approvisionnement'">Responsable d'approvisionnement</span>
+            <span *ngIf="user.role === 'logistique'">Responsable logistique</span>
+            <span *ngIf="user.role === 'responsableSite'">Responsable site</span>
+            <span *ngIf="user.role === 'agentLogistique'">Agent logistique</span>
+            <span *ngIf="user.role === 'agent'">Agent</span>
+           </div>
+          </td>
+          <td>{{ user.responsableSite.firstName +' '+ user.responsableSite.lastName }}</td>
+          <td>
+            <div>
+              <span *ngIf="user.status === 'pending'">En attente</span>
+              <span *ngIf="user.status === 'activate'">Accepter</span>
+              <span *ngIf="user.status === 'rejected'">Rejeter</span>
+            </div>
+          </td>
+          <td>
+            <div>
+              <span class="icon-check"  (click)="acceptRequest(user)">
+                <i class="bi bi-check-square-fill"></i> </span
+              >
+              <span class="icon-desactivate" data-bs-toggle="modal"
+              data-bs-target="#DeleteModal" (click)="openDeleteModal(user)">
+                <i class="bi bi-x-square-fill"></i>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-end">
+      <pagination-controls (pageChange)="p = $event"  previousLabel="Précédent"
+      nextLabel="Suivant"></pagination-controls>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="DeleteModal" tabindex="-1" aria-labelledby="DeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="DeleteModalLabel">Rejeter ?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="exclamation">
+        <i class="bi bi-exclamation-circle"></i>
+        <p>Veuillez confirmer la rejection.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="rejectRequest()" data-bs-dismiss="modal">Rejeter</button>
+      </div>
+    </div>
+  </div>
+</div>

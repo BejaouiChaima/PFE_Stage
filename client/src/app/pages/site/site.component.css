@@ -1,0 +1,134 @@
+.container-fluid{
+  margin-top: 50px;
+  margin-right: 200px;
+  width:100% !important;
+ 
+} 
+.title {
+  text-align: left;
+  color: #023047;
+  font-weight: bold;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: center;
+  padding: 8px;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+::ng-deep .ngx-pagination {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.btn-primary{
+  background-color: #023047;
+  padding: 8px 15px;
+  color: white;
+  display: block;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.modal-dialog{
+  position: absolute ;
+  top:20%;
+  left:35%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  overflow: hidden;
+  width: 100%;
+  max-width: 550px;
+  margin: 1.75rem auto;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 0.3rem;
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+}
+.exclamation {
+  text-align: center; 
+}
+.bi-exclamation-circle {
+  font-size: 5rem;
+  color: rgb(255, 98, 0);
+  margin-bottom: 10px; 
+}
+
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.icon-edit, .icon-delete {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.icon-edit:hover, .icon-delete:hover {
+  color: #007bff;
+}
+
+.icon-edit {
+  color: blue;
+}
+
+.icon-delete {
+  color: red;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  cursor: pointer;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.file-upload-container {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.search-title-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 300px;
+  font-size: 1rem;
+}
